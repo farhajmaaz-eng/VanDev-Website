@@ -74,49 +74,6 @@ if ("IntersectionObserver" in window) {
   revealSections.forEach((sec) => sec.classList.add("is-visible"));
 }
 
-// Interactive Settings -> Subscriptions -> 5,000 Free Actions Simulator
-const simTabBtns = document.querySelectorAll("[data-sim-tab]");
-const simSubView = document.getElementById("sim-subscriptions-view");
-const simProvView = document.getElementById("sim-providers-view");
-
-simTabBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const tab = btn.dataset.simTab;
-    simTabBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-    if (simSubView && simProvView) {
-      const showSub = tab === "subscriptions";
-      simSubView.hidden = !showSub;
-      simProvView.hidden = showSub;
-    }
-  });
-});
-
-document.querySelectorAll("[data-sim-tier]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const tierName = btn.dataset.simTier || "Selected plan";
-    document.querySelectorAll("[data-sim-tier]").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b === btn));
-    });
-
-    const titleEl = document.getElementById("sim-result-title");
-    const descEl = document.getElementById("sim-result-desc");
-    const resultBox = document.getElementById("sim-result");
-
-    if (titleEl) {
-      titleEl.textContent = `${tierName}, 100% off — 5,000 free actions active`;
-    }
-    if (descEl) {
-      descEl.textContent =
-        "Try for free now, no card required. All Studio and Blender actions unlocked.";
-    }
-    if (resultBox) {
-      resultBox.classList.remove("pane-swap");
-      void resultBox.offsetWidth;
-      resultBox.classList.add("pane-swap");
-    }
-  });
-});
-
 // Interactive Hero Workbench
 const WORKBENCH_DATA = {
   studio: {

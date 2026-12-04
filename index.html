@@ -222,76 +222,51 @@
               </div>
             </div>
 
-            <div class="sub-simulator hover-glow" aria-label="Interactive preview of claiming 5,000 free testing actions inside Settings">
-              <div>
-                <div class="sim-crumb">
-                  <span>Interactive guide · <strong>Settings → Subscriptions</strong></span>
-                  <span>100% OFF · No card required</span>
+            <div class="free-plans-card hover-glow">
+              <div class="pane-head">
+                <h3>All plans 100% off for testing</h3>
+                <span class="sim-discount">100% OFF</span>
+              </div>
+              <p class="pane-sub">Every plan inside Settings → Subscriptions unlocks 5,000 free actions during testing.</p>
+
+              <div class="plan-stack">
+                <div class="plan-row">
+                  <div>
+                    <span class="sim-tier-name">Starter</span>
+                    <span class="sim-tier-desc">5,000 free actions · BYOK included</span>
+                  </div>
+                  <div class="sim-tier-pricing">
+                    <s class="sim-tier-strike">$20</s>
+                    <span class="sim-tier-free">$0</span>
+                  </div>
                 </div>
 
-                <div class="sim-nav-row" role="tablist" aria-label="Settings section preview" style="margin-top: 16px;">
-                  <button class="sim-nav-btn" type="button" role="tab" aria-selected="false" data-sim-tab="providers">1. Auto-Detect &amp; BYOK</button>
-                  <button class="sim-nav-btn" type="button" role="tab" aria-selected="true" data-sim-tab="subscriptions">2. Subscriptions (100% Off)</button>
+                <div class="plan-row">
+                  <div>
+                    <span class="sim-tier-name">Builder</span>
+                    <span class="sim-tier-desc">5,000 free actions · BYOK included</span>
+                  </div>
+                  <div class="sim-tier-pricing">
+                    <s class="sim-tier-strike">$50</s>
+                    <span class="sim-tier-free">$0</span>
+                  </div>
+                </div>
+
+                <div class="plan-row">
+                  <div>
+                    <span class="sim-tier-name">Studio</span>
+                    <span class="sim-tier-desc">5,000 free actions · BYOK included</span>
+                  </div>
+                  <div class="sim-tier-pricing">
+                    <s class="sim-tier-strike">$100</s>
+                    <span class="sim-tier-free">$0</span>
+                  </div>
                 </div>
               </div>
 
-              <div id="sim-subscriptions-view">
-                <p class="pane-sub" style="margin-bottom: 14px;">Click any plan below ($20, $50, or $100 — 100% off for testing):</p>
-                <div class="sim-tiers">
-                  <button class="sim-tier-btn" type="button" aria-pressed="false" data-sim-tier="Starter ($20 -> $0)">
-                    <div class="sim-tier-head">
-                      <span class="sim-tier-name">Starter</span>
-                      <span class="sim-discount">100% OFF</span>
-                    </div>
-                    <div class="sim-tier-pricing">
-                      <s class="sim-tier-strike">$20</s>
-                      <span class="sim-tier-free">$0</span>
-                    </div>
-                    <span class="sim-tier-price">5,000 free actions</span>
-                    <span class="sim-tier-desc">Try for free now · No card required</span>
-                  </button>
-                  <button class="sim-tier-btn" type="button" aria-pressed="true" data-sim-tier="Builder ($50 -> $0)">
-                    <div class="sim-tier-head">
-                      <span class="sim-tier-name">Builder</span>
-                      <span class="sim-discount">100% OFF</span>
-                    </div>
-                    <div class="sim-tier-pricing">
-                      <s class="sim-tier-strike">$50</s>
-                      <span class="sim-tier-free">$0</span>
-                    </div>
-                    <span class="sim-tier-price">5,000 free actions</span>
-                    <span class="sim-tier-desc">Try for free now · No card required</span>
-                  </button>
-                  <button class="sim-tier-btn" type="button" aria-pressed="false" data-sim-tier="Studio ($100 -> $0)">
-                    <div class="sim-tier-head">
-                      <span class="sim-tier-name">Studio</span>
-                      <span class="sim-discount">100% OFF</span>
-                    </div>
-                    <div class="sim-tier-pricing">
-                      <s class="sim-tier-strike">$100</s>
-                      <span class="sim-tier-free">$0</span>
-                    </div>
-                    <span class="sim-tier-price">5,000 free actions</span>
-                    <span class="sim-tier-desc">Try for free now · No card required</span>
-                  </button>
-                </div>
-              </div>
-
-              <div id="sim-providers-view" hidden>
-                <p class="pane-sub" style="margin-bottom: 10px;">Auto-detected CLI subscriptions and BYOK keys are 100% free during testing:</p>
-                <pre class="code-block"><code><span class="code-line add">+ Claude Code subscription   -> Auto-detected &amp; ready ($0 fee)</span>
-<span class="code-line add">+ Codex subscription         -> Auto-detected &amp; ready ($0 fee)</span>
-<span class="code-line add">+ Gemini API keys            -> Add key in Settings ($0 fee)</span>
-<span class="code-line add">+ OpenRouter API keys        -> Add key + live catalog ($0 fee)</span>
-<span class="code-line dim">  Keys stored locally in Windows Credential Manager</span></code></pre>
-              </div>
-
-              <div class="sim-result unlocked" id="sim-result" aria-live="polite">
-                <div class="sim-result-copy">
-                  <strong id="sim-result-title">Builder ($50 -> $0, 100% off) — 5,000 free actions active</strong>
-                  <span id="sim-result-desc">Try for free now, no card required. All Studio and Blender actions unlocked.</span>
-                </div>
-                <span class="sim-meter" id="sim-meter">5,000 / 5,000 free</span>
+              <div class="hero-actions">
+                <a class="button" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe" data-download>Try for free now</a>
+                <p class="no-card-note">No card required</p>
               </div>
             </div>
           </div>
