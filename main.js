@@ -1,3 +1,5 @@
+document.documentElement.classList.add("js-ready");
+
 const header = document.querySelector(".site-header");
 const toggle = document.querySelector(".menu-toggle");
 
@@ -10,6 +12,108 @@ document.querySelectorAll(".mobile-nav a").forEach((link) => {
   link.addEventListener("click", () => {
     header?.classList.remove("open");
     toggle?.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Subtle pointer-follow spotlight on .hover-glow cards
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".hover-glow").forEach((card) => {
+    let raf = 0;
+    card.addEventListener("pointermove", (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        raf = 0;
+      });
+    });
+  });
+}
+
+// Smooth reveal for below-the-fold sections + 5,000 count-up animation
+const revealSections = document.querySelectorAll(".reveal-section");
+let counted = false;
+
+function animateCount5000() {
+  if (counted) return;
+  counted = true;
+  const el = document.getElementById("count-5000");
+  if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const duration = 700;
+  const start = performance.now();
+  const target = 5000;
+
+  function frame(now) {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const value = Math.round(eased * target);
+    el.textContent = value.toLocaleString("en-US");
+    if (t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-visible");
+        if (entry.target.id === "free-testing") {
+          animateCount5000();
+        }
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+  );
+  revealSections.forEach((sec) => observer.observe(sec));
+} else {
+  revealSections.forEach((sec) => sec.classList.add("is-visible"));
+}
+
+// Interactive Settings -> Subscriptions -> 5,000 Free Actions Simulator
+const simTabBtns = document.querySelectorAll("[data-sim-tab]");
+const simSubView = document.getElementById("sim-subscriptions-view");
+const simProvView = document.getElementById("sim-providers-view");
+
+simTabBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const tab = btn.dataset.simTab;
+    simTabBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+    if (simSubView && simProvView) {
+      const showSub = tab === "subscriptions";
+      simSubView.hidden = !showSub;
+      simProvView.hidden = showSub;
+    }
+  });
+});
+
+document.querySelectorAll("[data-sim-tier]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const tierName = btn.dataset.simTier || "Selected plan";
+    document.querySelectorAll("[data-sim-tier]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+
+    const titleEl = document.getElementById("sim-result-title");
+    const descEl = document.getElementById("sim-result-desc");
+    const resultBox = document.getElementById("sim-result");
+
+    if (titleEl) {
+      titleEl.textContent = `${tierName}, 100% off — 5,000 free actions active`;
+    }
+    if (descEl) {
+      descEl.textContent =
+        "Try for free now, no card required. All Studio and Blender actions unlocked.";
+    }
+    if (resultBox) {
+      resultBox.classList.remove("pane-swap");
+      void resultBox.offsetWidth;
+      resultBox.classList.add("pane-swap");
+    }
   });
 });
 
@@ -124,7 +228,7 @@ const WORKBENCH_DATA = {
       { cls: "", text: '  triangulate=True, axis_forward="-Z", axis_up="Y"' },
       { cls: "", text: ")" },
       { cls: "add", text: "+ screen_capture()  # Forces viewport redraw before capture (v0.9.9)" },
-      { cls: "add", text: "+ Instances.insertAsset(asset_id=uploaded_id, parent=\"Workspace/Props\")" },
+      { cls: "add", text: '+ Instances.insertAsset(asset_id=uploaded_id, parent="Workspace/Props")' },
     ],
     steps: [
       {
@@ -171,9 +275,9 @@ const WORKBENCH_DATA = {
         desc: "Performs a one-time non-streaming retry if a provider sends an incomplete stream.",
       },
       {
-        title: "2. Zero credit markup",
-        state: "Direct billing",
-        desc: "Talks directly to your chosen provider or local CLI using your existing plan.",
+        title: "2. Free testing + 5,000 actions",
+        state: "Active",
+        desc: "Free with BYOK, plus click any option in Settings → Subscriptions for 5,000 free actions.",
       },
     ],
   },
@@ -220,6 +324,9 @@ function renderWorkbench(key) {
 
   if (paneEl) {
     paneEl.replaceChildren();
+    paneEl.classList.remove("pane-swap");
+    void paneEl.offsetWidth;
+    paneEl.classList.add("pane-swap");
 
     const head = document.createElement("div");
     head.className = "pane-head";
@@ -341,12 +448,18 @@ document.querySelectorAll("[data-mcp]").forEach((btn) => {
       b.setAttribute("aria-pressed", String(b === btn));
     });
 
+    const panel = document.getElementById("mcp-panel");
     const titleEl = document.getElementById("mcp-title");
     const transportEl = document.getElementById("mcp-transport");
     const endpointEl = document.getElementById("mcp-endpoint");
     const descEl = document.getElementById("mcp-desc");
     const stepsEl = document.getElementById("mcp-steps");
 
+    if (panel) {
+      panel.classList.remove("pane-swap");
+      void panel.offsetWidth;
+      panel.classList.add("pane-swap");
+    }
     if (titleEl) titleEl.textContent = preset.title;
     if (transportEl) transportEl.textContent = preset.transport;
     if (endpointEl) endpointEl.textContent = preset.endpoint;
@@ -391,8 +504,15 @@ document.querySelectorAll("[data-mode]").forEach((btn) => {
       b.setAttribute("aria-pressed", String(b === btn));
     });
 
+    const detailBox = document.getElementById("mode-detail");
     const titleEl = document.getElementById("mode-title");
     const descEl = document.getElementById("mode-desc");
+
+    if (detailBox) {
+      detailBox.classList.remove("pane-swap");
+      void detailBox.offsetWidth;
+      detailBox.classList.add("pane-swap");
+    }
     if (titleEl) titleEl.textContent = mode.title;
     if (descEl) descEl.textContent = mode.desc;
   });

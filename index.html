@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Vanadium — the Roblox Studio + Blender agent</title>
-  <meta name="description" content="Vanadium is a desktop AI workspace for Roblox Studio and Blender. Edit scripts and instances, run playtests, capture screenshots, drive Blender Python, and connect Figma, Penpot, and ElevenLabs through MCP — with your own keys or CLI plans." />
-  <meta name="theme-color" content="#09090b" />
-  <meta property="og:title" content="Vanadium — the Roblox Studio + Blender agent" />
-  <meta property="og:description" content="Build, inspect, playtest, model in Blender, and connect MCP tools using your own API keys or Codex and Claude Code CLIs." />
+  <meta name="description" content="Vanadium is a desktop AI workspace for Roblox Studio and Blender. All testing and actions are free right now with BYOK — open Settings, Subscriptions, and click any plan to get 5,000 free actions." />
+  <meta name="theme-color" content="#08080b" />
+  <meta property="og:title" content="Vanadium — Free BYOK testing for Roblox Studio + Blender" />
+  <meta property="og:description" content="All testing and actions are free for now with BYOK. Open Settings → Subscriptions and click any tier to get 5,000 free actions." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/brand.png" />
   <meta name="twitter:card" content="summary" />
@@ -20,112 +20,122 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header" id="top">
-    <div class="wrap nav-wrap">
-      <a class="wordmark" href="#top" aria-label="Vanadium home">
-        <img src="assets/brand.png" alt="Vanadium" width="26" height="26" />
-        <span>Vanadium</span>
-      </a>
-      <nav class="desktop-nav" aria-label="Main">
+  <div class="page-shell">
+    <header class="site-header" id="top">
+      <div class="wrap nav-wrap">
+        <a class="wordmark" href="#top" aria-label="Vanadium home">
+          <img src="assets/brand.png" alt="Vanadium" width="26" height="26" />
+          <span>Vanadium</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main">
+          <a href="#workflow">Workflow</a>
+          <a href="#free-testing">Free 5,000 actions</a>
+          <a href="#compare">Compare</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#releases">Releases</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="button small" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe" data-download>Download for Windows</a>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span>
+        </button>
+      </div>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
         <a href="#workflow">Workflow</a>
+        <a href="#free-testing">Free 5,000 actions</a>
         <a href="#compare">Compare</a>
         <a href="#architecture">Architecture</a>
-        <a href="#connections">Connections</a>
         <a href="#releases">Releases</a>
-      </nav>
-      <div class="nav-actions">
         <a class="button small" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe" data-download>Download for Windows</a>
-      </div>
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
-        <span></span><span></span>
-      </button>
-    </div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
-      <a href="#workflow">Workflow</a>
-      <a href="#compare">Compare</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#connections">Connections</a>
-      <a href="#releases">Releases</a>
-      <a class="button small" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe" data-download>Download for Windows</a>
-    </nav>
-  </header>
+      </nav>
+    </header>
 
-  <main id="main">
-    <section class="hero" id="workflow">
-      <div class="wrap hero-layout">
-        <div class="hero-header">
-          <p class="meta-kicker">
-            <span>Windows 10/11 desktop app</span>
-            <span class="sep" aria-hidden="true">·</span>
-            <span>Roblox Studio + Blender</span>
-            <span class="sep" aria-hidden="true">·</span>
-            <span id="hero-release-tag">v0.9.9 signed release</span>
-          </p>
-          <h1>Build in Studio and Blender. Without the credit tax.</h1>
-          <p class="lead">Vanadium is a native desktop agent that pairs directly with Roblox Studio and Blender. It reads your live place tree, patches Luau with hash-checked undo recordings, executes Blender Python on the main thread, verifies playtests, and runs on your own API keys or CLI subscriptions.</p>
-          <div class="hero-actions">
-            <a class="button large" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe" data-download>
-              Download Vanadium-Setup.exe
-              <span class="button-meta" id="hero-installer-size">5.0 MB · Signed</span>
-            </a>
-            <a class="button-secondary" href="#releases">Verify SHA-256 &amp; releases</a>
-          </div>
-          <dl class="hero-specs">
-            <div>
-              <dt>Studio bridge</dt>
-              <dd>Vanadium.rbxmx v0.4.8 (HMAC-SHA256)</dd>
-            </div>
-            <div>
-              <dt>Blender bridge</dt>
-              <dd>Main-thread bpy + FBX/OBJ export</dd>
-            </div>
-            <div>
-              <dt>Model providers</dt>
-              <dd>OpenRouter, OpenAI, Anthropic, Gemini, CLIs</dd>
-            </div>
-            <div>
-              <dt>Key storage</dt>
-              <dd>Windows Credential Manager</dd>
-            </div>
-          </dl>
-        </div>
+    <main id="main">
+      <section class="hero" id="workflow">
+        <div class="wrap hero-layout">
+          <div class="hero-header">
+            <p class="meta-kicker">
+              <span>Windows 10/11 desktop app</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>Free testing with BYOK</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span id="hero-release-tag">v0.9.9 signed release</span>
+            </p>
+            <h1>Build in Studio and Blender. Try for free now, no card required.</h1>
+            <p class="lead">All testing and actions are free right now with BYOK. Vanadium automatically detects and uses your Claude Code or Codex subscriptions, lets you add Gemini and OpenRouter API keys, and unlocks 5,000 free testing actions inside Settings → Subscriptions.</p>
 
-        <div class="workbench" aria-label="Interactive Vanadium architecture explorer">
-          <div class="workbench-toolbar">
-            <div class="workbench-tabs" role="tablist" aria-label="Vanadium capabilities">
-              <button class="workbench-tab" type="button" role="tab" aria-selected="true" data-workbench-tab="studio">Studio Luau Patch</button>
-              <button class="workbench-tab" type="button" role="tab" aria-selected="false" data-workbench-tab="playtest">Playtest Loop</button>
-              <button class="workbench-tab" type="button" role="tab" aria-selected="false" data-workbench-tab="blender">Blender to Studio</button>
-              <button class="workbench-tab" type="button" role="tab" aria-selected="false" data-workbench-tab="mcp">MCP &amp; Providers</button>
+            <div class="hero-offer-strip">
+              <div class="hero-offer-copy">
+                <strong>100% off · 5,000 free actions</strong>
+                <span>Go to Settings → Subscriptions and click any plan ($20, $50, or $100 — all $0 for testing). No card required.</span>
+              </div>
+              <a class="text-link" href="#free-testing">See how to claim →</a>
             </div>
-            <div class="workbench-context" id="workbench-context">Bridge protocol v1 · ChangeHistoryService</div>
-          </div>
 
-          <div class="workbench-body">
-            <aside class="workbench-rail" aria-label="Active workspace modules">
+            <div class="hero-actions">
+              <a class="button large" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe" data-download>
+                Try for free now
+                <span class="button-meta" id="hero-installer-size">5.0 MB · No card required</span>
+              </a>
+              <a class="button-secondary" href="#releases">Verify SHA-256 &amp; releases</a>
+            </div>
+            <dl class="hero-specs">
               <div>
-                <div class="rail-group-label" id="workbench-rail-title">Studio Bridge modules</div>
-                <ul class="rail-list" id="workbench-rail-list">
-                  <li class="rail-item active">Scripts.patch</li>
-                  <li class="rail-item">Inspection.tree</li>
-                  <li class="rail-item">Instances.properties</li>
-                  <li class="rail-item">Diagnostics.output</li>
-                  <li class="rail-item">Capture.screenshot</li>
-                </ul>
+                <dt>Auto-detected CLIs</dt>
+                <dd>Claude Code &amp; Codex subscriptions</dd>
               </div>
-              <div class="rail-meta" id="workbench-rail-meta">
-                <span>Auth <strong>HMAC-SHA256</strong></span>
-                <span>Undo <strong>undoGroup</strong></span>
-                <span>Guard <strong>sourceHash</strong></span>
+              <div>
+                <dt>BYOK API keys</dt>
+                <dd>Gemini &amp; OpenRouter (plus OpenAI/Anthropic)</dd>
               </div>
-            </aside>
+              <div>
+                <dt>Testing promo</dt>
+                <dd>100% off · 5,000 free actions</dd>
+              </div>
+              <div>
+                <dt>Studio &amp; Blender</dt>
+                <dd>Vanadium.rbxmx v0.4.8 + main-thread bpy</dd>
+              </div>
+            </dl>
+          </div>
 
-            <div class="workbench-pane" id="workbench-pane" role="tabpanel">
-              <div class="pane-head">
-                <h2 class="pane-title">Hash-verified Luau patching with Studio undo</h2>
-                <p class="pane-sub">Scripts.read → Scripts.patch → Diagnostics.output</p>
+          <div class="workbench hover-glow" aria-label="Interactive Vanadium architecture explorer">
+            <div class="workbench-toolbar">
+              <div class="workbench-tabs" role="tablist" aria-label="Vanadium capabilities">
+                <button class="workbench-tab" type="button" role="tab" aria-selected="true" data-workbench-tab="studio">Studio Luau Patch</button>
+                <button class="workbench-tab" type="button" role="tab" aria-selected="false" data-workbench-tab="playtest">Playtest Loop</button>
+                <button class="workbench-tab" type="button" role="tab" aria-selected="false" data-workbench-tab="blender">Blender to Studio</button>
+                <button class="workbench-tab" type="button" role="tab" aria-selected="false" data-workbench-tab="mcp">MCP &amp; Providers</button>
               </div>
-              <pre class="code-block"><code><span class="code-line dim">-- ServerScriptService/Combat/StaminaService.luau (sourceHash: 9f41c8e2)</span>
+              <div class="workbench-context" id="workbench-context">Bridge protocol v1 · ChangeHistoryService</div>
+            </div>
+
+            <div class="workbench-body">
+              <aside class="workbench-rail" aria-label="Active workspace modules">
+                <div>
+                  <div class="rail-group-label" id="workbench-rail-title">Studio Bridge modules</div>
+                  <ul class="rail-list" id="workbench-rail-list">
+                    <li class="rail-item active">Scripts.patch</li>
+                    <li class="rail-item">Inspection.tree</li>
+                    <li class="rail-item">Instances.properties</li>
+                    <li class="rail-item">Diagnostics.output</li>
+                    <li class="rail-item">Capture.screenshot</li>
+                  </ul>
+                </div>
+                <div class="rail-meta" id="workbench-rail-meta">
+                  <span>Auth <strong>HMAC-SHA256</strong></span>
+                  <span>Undo <strong>undoGroup</strong></span>
+                  <span>Guard <strong>sourceHash</strong></span>
+                </div>
+              </aside>
+
+              <div class="workbench-pane" id="workbench-pane" role="tabpanel">
+                <div class="pane-head">
+                  <h2 class="pane-title">Hash-verified Luau patching with Studio undo</h2>
+                  <p class="pane-sub">Scripts.read → Scripts.patch → Diagnostics.output</p>
+                </div>
+                <pre class="code-block"><code><span class="code-line dim">-- ServerScriptService/Combat/StaminaService.luau (sourceHash: 9f41c8e2)</span>
 <span class="code-line">local Players = game:GetService("Players")</span>
 <span class="code-line">local ReplicatedStorage = game:GetService("ReplicatedStorage")</span>
 <span class="code-line del">- local REGEN_DELAY = 1.5</span>
@@ -138,463 +148,602 @@
 <span class="code-line add">+   player:SetAttribute("Stamina", math.max(0, current - amount))</span>
 <span class="code-line add">+   return true</span>
 <span class="code-line add">+ end</span></code></pre>
-              <div class="pane-steps">
-                <div class="pane-step">
-                  <div class="pane-step-title"><span>1. Pre-write hash check</span><span class="pane-step-state">Verified</span></div>
-                  <p>Rejects stale patches if the script changed in Studio since the last read.</p>
-                </div>
-                <div class="pane-step">
-                  <div class="pane-step-title"><span>2. ChangeHistoryService</span><span class="pane-step-state">Recorded</span></div>
-                  <p>Wraps script and instance edits in a single reversible Studio undo waypoint.</p>
+                <div class="pane-steps">
+                  <div class="pane-step">
+                    <div class="pane-step-title"><span>1. Pre-write hash check</span><span class="pane-step-state">Verified</span></div>
+                    <p>Rejects stale patches if the script changed in Studio since the last read.</p>
+                  </div>
+                  <div class="pane-step">
+                    <div class="pane-step-title"><span>2. ChangeHistoryService</span><span class="pane-step-state">Recorded</span></div>
+                    <p>Wraps script and instance edits in a single reversible Studio undo waypoint.</p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section" id="compare">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-kicker">Built to compete</p>
-          <h2>How Vanadium compares to credit-based Studio agents.</h2>
-          <p>Tools like Ropilot meter Studio actions behind credit packs and monthly subscriptions. Vanadium separates the local agent from model billing so you pay your provider directly.</p>
-        </div>
+      <section class="section free-testing-section reveal-section" id="free-testing">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-kicker">100% off for testing · No card required</p>
+            <h2>Every plan is 100% off with 5,000 free actions. Plus automatic BYOK support.</h2>
+            <p>All testing and actions are free right now. Connect your own keys or let Vanadium automatically detect your Claude Code or Codex subscriptions—and claim 5,000 free testing actions in three clicks.</p>
+          </div>
 
-        <div class="compare-table-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th scope="col">Capability</th>
-                <th scope="col" class="col-vanadium">Vanadium (v0.9.9)</th>
-                <th scope="col">Credit-based agents (e.g. Ropilot)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Model billing &amp; plans</th>
-                <td class="col-vanadium">
-                  <span class="compare-lead ok">Zero credit packs, $0 markup</span>
-                  Use your own OpenRouter, OpenAI, Anthropic, or Gemini key, or sign in via existing Codex and Claude Code CLIs.
-                </td>
-                <td>
-                  <span class="compare-lead">Per-action credit metering</span>
-                  Starter credits followed by $8–$400+ credit packs or $20+/mo managed plans; BYOA tiers still cap monthly actions.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Blender 3D pipeline</th>
-                <td class="col-vanadium">
-                  <span class="compare-lead ok">Main-thread Python + direct Open Cloud</span>
-                  Runs arbitrary <code>bpy</code> on Blender’s main thread, exports FBX/OBJ with axis/scale/modifier flags, and inserts into unpublished places.
-                </td>
-                <td>
-                  <span class="compare-lead">Managed Blender workflow</span>
-                  Generates and animates 3D assets tied into the platform’s hosted credit pipeline.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Design &amp; audio MCP</th>
-                <td class="col-vanadium">
-                  <span class="compare-lead ok">Outbound MCP presets built in</span>
-                  Guided setup and handshake validation for Figma Dev Mode, Penpot, ElevenLabs OAuth, Obsidian, and custom HTTP/stdio MCP servers.
-                </td>
-                <td>
-                  <span class="compare-lead">Inbound MCP focus</span>
-                  Exposes Studio as an MCP server for external editors like Cursor or Claude Code.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Privacy &amp; key security</th>
-                <td class="col-vanadium">
-                  <span class="compare-lead ok">Local-first Windows Tauri app</span>
-                  Project files and chat history stay on disk; API keys are stored in Windows Credential Manager rather than project files.
-                </td>
-                <td>
-                  <span class="compare-lead">Cloud account &amp; billing proxy</span>
-                  Requires platform account authentication, credit tracking, and cloud proxy routing.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Safety &amp; edit approvals</th>
-                <td class="col-vanadium">
-                  <span class="compare-lead ok">4 approval modes + sourceHash check</span>
-                  Switch between Automatic, Smart, Ask, or Full access per chat, with Studio undo groups on every reversible edit.
-                </td>
-                <td>
-                  <span class="compare-lead">Autonomous execution flow</span>
-                  Focuses on prompt-to-playtest automation loops inside the companion app.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="architecture">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-kicker">Architecture</p>
-          <h2>Real bridges, not copy-paste prompts.</h2>
-          <p>Every subsystem in Vanadium communicates over signed local channels with Studio, Blender, and external MCP servers.</p>
-        </div>
-
-        <div class="bento-grid">
-          <article class="bento-card bento-wide">
-            <div>
-              <h3>Studio Bridge (Vanadium.rbxmx v0.4.8)</h3>
-              <p>Connects over HMAC-SHA256 authenticated requests to inspect your live DataModel hierarchy, resolve instances by reference or path, search and patch Luau scripts with <code>sourceHash</code> validation, set properties and attributes, duplicate or move trees, and record every change inside <code>ChangeHistoryService</code>.</p>
-            </div>
-            <div class="bento-meta">
-              <span>Auth.sign</span>
-              <span>Inspection.tree</span>
-              <span>Scripts.patch</span>
-              <span>Instances.insertAsset</span>
-            </div>
-          </article>
-
-          <article class="bento-card bento-narrow">
-            <div>
-              <h3>Playtests that verify themselves</h3>
-              <p>With Studio MCP enabled, Vanadium starts and stops playtests, drives simulated clicks and keystrokes, inspects runtime state and <code>Diagnostics.output</code>, and captures viewport screenshots into the conversation.</p>
-            </div>
-            <div class="bento-meta">
-              <span>Playtesting.status</span>
-              <span>Capture.screenshot</span>
-              <span>Diagnostics.output</span>
-            </div>
-          </article>
-
-          <article class="bento-card bento-narrow">
-            <div>
-              <h3>Main-thread Blender add-on</h3>
-              <p><code>vandev_bridge</code> queues commands onto Blender’s main thread so <code>bpy.ops</code> runs with a real viewport context—supporting mesh, vertex, material, keyframe animation, forced-redraw capture, and FBX/OBJ export.</p>
-            </div>
-            <div class="bento-meta">
-              <span>execute_queued</span>
-              <span>asset_export</span>
-              <span>screen_capture</span>
-              <span>python_exec</span>
-            </div>
-          </article>
-
-          <article class="bento-card bento-wide">
-            <div>
-              <h3>Resilient provider &amp; stream routing</h3>
-              <p>Switch providers per conversation across OpenRouter’s live searchable catalog, OpenAI, Anthropic, Gemini, or local Codex and Claude Code CLIs. Automatically retries malformed provider streams as non-streaming requests, keeps Anthropic thinking blocks replay-safe, and indexes all project chats for <code>Ctrl+K</code> search.</p>
-            </div>
-            <div class="bento-meta">
-              <span>OpenRouter catalog</span>
-              <span>Codex &amp; Claude Code CLI</span>
-              <span>Stream retry</span>
-              <span>Ctrl+K history</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="connections">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-kicker">MCP &amp; Execution Control</p>
-          <h2>Connect your design stack. Choose how much autonomy to grant.</h2>
-          <p>Each preset validates its tools handshake before saving, and every conversation respects the approval mode you set.</p>
-        </div>
-
-        <div class="explorer-grid">
-          <div class="panel-card">
-            <h3>Guided MCP presets</h3>
-            <p class="pane-sub">Select a preset to inspect its transport and setup steps.</p>
-
-            <div class="segmented" role="group" aria-label="MCP server presets">
-              <button type="button" aria-pressed="true" data-mcp="figma">Figma Dev Mode</button>
-              <button type="button" aria-pressed="false" data-mcp="penpot">Penpot</button>
-              <button type="button" aria-pressed="false" data-mcp="elevenlabs">ElevenLabs</button>
-              <button type="button" aria-pressed="false" data-mcp="obsidian">Obsidian</button>
-              <button type="button" aria-pressed="false" data-mcp="custom">Custom MCP</button>
-            </div>
-
-            <div id="mcp-panel">
-              <div class="pane-head">
-                <strong id="mcp-title">Figma Dev Mode</strong>
-                <span class="pane-sub" id="mcp-transport">Streamable HTTP · Local desktop server</span>
+          <div class="free-grid">
+            <div class="free-copy-card hover-glow">
+              <div>
+                <div class="free-stat-row">
+                  <span class="free-stat-num" id="count-5000">5,000</span>
+                  <span class="free-stat-label">Free testing actions · 100% off · No card required</span>
+                </div>
               </div>
-              <div class="mcp-endpoint"><code id="mcp-endpoint">http://127.0.0.1:3845/mcp</code></div>
-              <p class="pane-sub" id="mcp-desc">Connects directly to Figma’s local Dev Mode MCP server so the agent can inspect frames, tokens, and component specs alongside your Roblox UI.</p>
-              <ol class="mcp-steps" id="mcp-steps">
-                <li>Open the Figma desktop app and sign in to your account.</li>
-                <li>Open a design file and switch to Dev Mode.</li>
-                <li>Enable the desktop MCP server in the Dev Mode panel.</li>
-                <li>Keep the file open and click Connect in Vanadium to run the tools handshake.</li>
+
+              <div class="byok-grid">
+                <div class="byok-box">
+                  <strong>Auto-detected subscriptions</strong>
+                  <span>Automatically detects and uses your installed Claude Code subscription and Codex subscription.</span>
+                </div>
+                <div class="byok-box">
+                  <strong>Bring your own API keys</strong>
+                  <span>Add and use your Gemini API keys and OpenRouter API keys (stored in Windows Credential Manager).</span>
+                </div>
+              </div>
+
+              <ol class="claim-steps">
+                <li>
+                  <span>01</span>
+                  <div>
+                    <strong>Open Settings</strong>
+                    <p>Launch Vanadium and click <strong>Settings</strong> at the bottom-left of your workspace.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <strong>Go to Subscriptions</strong>
+                    <p>Select <strong>Subscriptions</strong> inside Settings to view the $20, $50, and $100 plans.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <strong>Click any plan for 100% off</strong>
+                    <p>Click any option ($20, $50, or $100—all crossed out at $0) to get <strong>5,000 actions for free</strong> for testing.</p>
+                  </div>
+                </li>
               </ol>
+
+              <div class="hero-actions">
+                <a class="button" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe" data-download>Try for free now</a>
+                <p class="no-card-note">No card required</p>
+              </div>
+            </div>
+
+            <div class="sub-simulator hover-glow" aria-label="Interactive preview of claiming 5,000 free testing actions inside Settings">
+              <div>
+                <div class="sim-crumb">
+                  <span>Interactive guide · <strong>Settings → Subscriptions</strong></span>
+                  <span>100% OFF · No card required</span>
+                </div>
+
+                <div class="sim-nav-row" role="tablist" aria-label="Settings section preview" style="margin-top: 16px;">
+                  <button class="sim-nav-btn" type="button" role="tab" aria-selected="false" data-sim-tab="providers">1. Auto-Detect &amp; BYOK</button>
+                  <button class="sim-nav-btn" type="button" role="tab" aria-selected="true" data-sim-tab="subscriptions">2. Subscriptions (100% Off)</button>
+                </div>
+              </div>
+
+              <div id="sim-subscriptions-view">
+                <p class="pane-sub" style="margin-bottom: 14px;">Click any plan below ($20, $50, or $100 — 100% off for testing):</p>
+                <div class="sim-tiers">
+                  <button class="sim-tier-btn" type="button" aria-pressed="false" data-sim-tier="Starter ($20 -> $0)">
+                    <div class="sim-tier-head">
+                      <span class="sim-tier-name">Starter</span>
+                      <span class="sim-discount">100% OFF</span>
+                    </div>
+                    <div class="sim-tier-pricing">
+                      <s class="sim-tier-strike">$20</s>
+                      <span class="sim-tier-free">$0</span>
+                    </div>
+                    <span class="sim-tier-price">5,000 free actions</span>
+                    <span class="sim-tier-desc">Try for free now · No card required</span>
+                  </button>
+                  <button class="sim-tier-btn" type="button" aria-pressed="true" data-sim-tier="Builder ($50 -> $0)">
+                    <div class="sim-tier-head">
+                      <span class="sim-tier-name">Builder</span>
+                      <span class="sim-discount">100% OFF</span>
+                    </div>
+                    <div class="sim-tier-pricing">
+                      <s class="sim-tier-strike">$50</s>
+                      <span class="sim-tier-free">$0</span>
+                    </div>
+                    <span class="sim-tier-price">5,000 free actions</span>
+                    <span class="sim-tier-desc">Try for free now · No card required</span>
+                  </button>
+                  <button class="sim-tier-btn" type="button" aria-pressed="false" data-sim-tier="Studio ($100 -> $0)">
+                    <div class="sim-tier-head">
+                      <span class="sim-tier-name">Studio</span>
+                      <span class="sim-discount">100% OFF</span>
+                    </div>
+                    <div class="sim-tier-pricing">
+                      <s class="sim-tier-strike">$100</s>
+                      <span class="sim-tier-free">$0</span>
+                    </div>
+                    <span class="sim-tier-price">5,000 free actions</span>
+                    <span class="sim-tier-desc">Try for free now · No card required</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="sim-providers-view" hidden>
+                <p class="pane-sub" style="margin-bottom: 10px;">Auto-detected CLI subscriptions and BYOK keys are 100% free during testing:</p>
+                <pre class="code-block"><code><span class="code-line add">+ Claude Code subscription   -> Auto-detected &amp; ready ($0 fee)</span>
+<span class="code-line add">+ Codex subscription         -> Auto-detected &amp; ready ($0 fee)</span>
+<span class="code-line add">+ Gemini API keys            -> Add key in Settings ($0 fee)</span>
+<span class="code-line add">+ OpenRouter API keys        -> Add key + live catalog ($0 fee)</span>
+<span class="code-line dim">  Keys stored locally in Windows Credential Manager</span></code></pre>
+              </div>
+
+              <div class="sim-result unlocked" id="sim-result" aria-live="polite">
+                <div class="sim-result-copy">
+                  <strong id="sim-result-title">Builder ($50 -> $0, 100% off) — 5,000 free actions active</strong>
+                  <span id="sim-result-desc">Try for free now, no card required. All Studio and Blender actions unlocked.</span>
+                </div>
+                <span class="sim-meter" id="sim-meter">5,000 / 5,000 free</span>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div class="panel-card">
-            <h3>Approval modes</h3>
-            <p class="pane-sub">Control when Vanadium pauses for confirmation.</p>
+      <section class="section reveal-section" id="compare">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-kicker">Built to compete</p>
+            <h2>How Vanadium compares to credit-based Studio agents.</h2>
+            <p>Tools like Ropilot meter Studio actions behind paid credit packs and monthly subscriptions. Vanadium keeps testing and BYOK actions completely free.</p>
+          </div>
 
-            <div class="segmented" role="group" aria-label="Approval modes">
-              <button type="button" aria-pressed="false" data-mode="automatic">Automatic</button>
-              <button type="button" aria-pressed="true" data-mode="smart">Smart</button>
-              <button type="button" aria-pressed="false" data-mode="ask">Ask</button>
-              <button type="button" aria-pressed="false" data-mode="full">Full access</button>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col" class="col-vanadium">Vanadium (v0.9.9)</th>
+                  <th scope="col">Credit-based agents (e.g. Ropilot)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Testing &amp; free actions</th>
+                  <td class="col-vanadium">
+                    <span class="compare-lead ok">100% off · 5,000 free actions + BYOK</span>
+                    Auto-detects Claude Code &amp; Codex subscriptions, accepts Gemini &amp; OpenRouter API keys, and unlocks 5,000 free actions in Settings → Subscriptions ($20/$50/$100 plans crossed out to $0, no card required).
+                  </td>
+                  <td>
+                    <span class="compare-lead">Limited starter credits, then paid packs</span>
+                    Small starter trial followed by $8–$400+ credit packs or $20+/mo subscriptions; BYOA tiers still cap monthly actions.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Blender 3D pipeline</th>
+                  <td class="col-vanadium">
+                    <span class="compare-lead ok">Main-thread Python + direct Open Cloud</span>
+                    Runs arbitrary <code>bpy</code> on Blender’s main thread, exports FBX/OBJ with axis/scale/modifier flags, and inserts into unpublished places.
+                  </td>
+                  <td>
+                    <span class="compare-lead">Managed Blender workflow</span>
+                    Generates and animates 3D assets tied into the platform’s hosted credit pipeline.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Design &amp; audio MCP</th>
+                  <td class="col-vanadium">
+                    <span class="compare-lead ok">Outbound MCP presets built in</span>
+                    Guided setup and handshake validation for Figma Dev Mode, Penpot, ElevenLabs OAuth, Obsidian, and custom HTTP/stdio MCP servers.
+                  </td>
+                  <td>
+                    <span class="compare-lead">Inbound MCP focus</span>
+                    Exposes Studio as an MCP server for external editors like Cursor or Claude Code.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Privacy &amp; key security</th>
+                  <td class="col-vanadium">
+                    <span class="compare-lead ok">Local-first Windows Tauri app</span>
+                    Project files and chat history stay on disk; API keys are stored in Windows Credential Manager rather than project files.
+                  </td>
+                  <td>
+                    <span class="compare-lead">Cloud account &amp; billing proxy</span>
+                    Requires platform account authentication, credit tracking, and cloud proxy routing.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Safety &amp; edit approvals</th>
+                  <td class="col-vanadium">
+                    <span class="compare-lead ok">4 approval modes + sourceHash check</span>
+                    Switch between Automatic, Smart, Ask, or Full access per chat, with Studio undo groups on every reversible edit.
+                  </td>
+                  <td>
+                    <span class="compare-lead">Autonomous execution flow</span>
+                    Focuses on prompt-to-playtest automation loops inside the companion app.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal-section" id="architecture">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-kicker">Architecture</p>
+            <h2>Real bridges, not copy-paste prompts.</h2>
+            <p>Every subsystem in Vanadium communicates over signed local channels with Studio, Blender, and external MCP servers.</p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card bento-wide hover-glow">
+              <div>
+                <h3>Studio Bridge (Vanadium.rbxmx v0.4.8)</h3>
+                <p>Connects over HMAC-SHA256 authenticated requests to inspect your live DataModel hierarchy, resolve instances by reference or path, search and patch Luau scripts with <code>sourceHash</code> validation, set properties and attributes, duplicate or move trees, and record every change inside <code>ChangeHistoryService</code>.</p>
+              </div>
+              <div class="bento-meta">
+                <span>Auth.sign</span>
+                <span>Inspection.tree</span>
+                <span>Scripts.patch</span>
+                <span>Instances.insertAsset</span>
+              </div>
+            </article>
+
+            <article class="bento-card bento-narrow hover-glow">
+              <div>
+                <h3>Playtests that verify themselves</h3>
+                <p>With Studio MCP enabled, Vanadium starts and stops playtests, drives simulated clicks and keystrokes, inspects runtime state and <code>Diagnostics.output</code>, and captures viewport screenshots into the conversation.</p>
+              </div>
+              <div class="bento-meta">
+                <span>Playtesting.status</span>
+                <span>Capture.screenshot</span>
+                <span>Diagnostics.output</span>
+              </div>
+            </article>
+
+            <article class="bento-card bento-narrow hover-glow">
+              <div>
+                <h3>Main-thread Blender add-on</h3>
+                <p><code>vandev_bridge</code> queues commands onto Blender’s main thread so <code>bpy.ops</code> runs with a real viewport context—supporting mesh, vertex, material, keyframe animation, forced-redraw capture, and FBX/OBJ export.</p>
+              </div>
+              <div class="bento-meta">
+                <span>execute_queued</span>
+                <span>asset_export</span>
+                <span>screen_capture</span>
+                <span>python_exec</span>
+              </div>
+            </article>
+
+            <article class="bento-card bento-wide hover-glow">
+              <div>
+                <h3>Auto-detected CLIs &amp; BYOK API routing</h3>
+                <p>Vanadium automatically detects and uses your installed Claude Code subscription and Codex subscription, and lets you add Gemini API keys, OpenRouter API keys (with live catalog search), OpenAI, or Anthropic keys. Automatically retries malformed streams, keeps thinking blocks replay-safe, and indexes all chats for <code>Ctrl+K</code> search.</p>
+              </div>
+              <div class="bento-meta">
+                <span>Claude Code auto-detect</span>
+                <span>Codex auto-detect</span>
+                <span>Gemini &amp; OpenRouter keys</span>
+                <span>Ctrl+K history</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal-section" id="connections">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-kicker">MCP &amp; Execution Control</p>
+            <h2>Connect your design stack. Choose how much autonomy to grant.</h2>
+            <p>Each preset validates its tools handshake before saving, and every conversation respects the approval mode you set.</p>
+          </div>
+
+          <div class="explorer-grid">
+            <div class="panel-card hover-glow">
+              <h3>Guided MCP presets</h3>
+              <p class="pane-sub">Select a preset to inspect its transport and setup steps.</p>
+
+              <div class="segmented" role="group" aria-label="MCP server presets">
+                <button type="button" aria-pressed="true" data-mcp="figma">Figma Dev Mode</button>
+                <button type="button" aria-pressed="false" data-mcp="penpot">Penpot</button>
+                <button type="button" aria-pressed="false" data-mcp="elevenlabs">ElevenLabs</button>
+                <button type="button" aria-pressed="false" data-mcp="obsidian">Obsidian</button>
+                <button type="button" aria-pressed="false" data-mcp="custom">Custom MCP</button>
+              </div>
+
+              <div id="mcp-panel">
+                <div class="pane-head">
+                  <strong id="mcp-title">Figma Dev Mode</strong>
+                  <span class="pane-sub" id="mcp-transport">Streamable HTTP · Local desktop server</span>
+                </div>
+                <div class="mcp-endpoint"><code id="mcp-endpoint">http://127.0.0.1:3845/mcp</code></div>
+                <p class="pane-sub" id="mcp-desc">Connects directly to Figma’s local Dev Mode MCP server so the agent can inspect frames, tokens, and component specs alongside your Roblox UI.</p>
+                <ol class="mcp-steps" id="mcp-steps">
+                  <li>Open the Figma desktop app and sign in to your account.</li>
+                  <li>Open a design file and switch to Dev Mode.</li>
+                  <li>Enable the desktop MCP server in the Dev Mode panel.</li>
+                  <li>Keep the file open and click Connect in Vanadium to run the tools handshake.</li>
+                </ol>
+              </div>
             </div>
 
-            <div class="mode-detail" id="mode-detail">
-              <strong id="mode-title">Smart approval (recommended default)</strong>
-              <p id="mode-desc">Runs script edits, instance additions, and playtest start/stop without interrupting you, while prompting before destructive deletions or external Open Cloud uploads.</p>
+            <div class="panel-card hover-glow">
+              <h3>Approval modes</h3>
+              <p class="pane-sub">Control when Vanadium pauses for confirmation.</p>
+
+              <div class="segmented" role="group" aria-label="Approval modes">
+                <button type="button" aria-pressed="false" data-mode="automatic">Automatic</button>
+                <button type="button" aria-pressed="true" data-mode="smart">Smart</button>
+                <button type="button" aria-pressed="false" data-mode="ask">Ask</button>
+                <button type="button" aria-pressed="false" data-mode="full">Full access</button>
+              </div>
+
+              <div class="mode-detail" id="mode-detail">
+                <strong id="mode-title">Smart approval (recommended default)</strong>
+                <p id="mode-desc">Runs script edits, instance additions, and playtest start/stop without interrupting you, while prompting before destructive deletions or external Open Cloud uploads.</p>
+              </div>
+
+              <ul class="guarantees">
+                <li>
+                  <strong>Reversible undo trail</strong>
+                  Every Studio edit runs inside a named undo recording so you can revert from Studio or Vanadium Activity.
+                </li>
+                <li>
+                  <strong>Unpublished place uploads</strong>
+                  Roblox Open Cloud asset uploads (<code>asset:read</code> / <code>asset:write</code>) work under your Studio user account without requiring a published place.
+                </li>
+                <li>
+                  <strong>Local project footprint</strong>
+                  Your place files, drafts, and screenshots stay on disk in your app data folder.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal-section" id="releases">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="section-kicker">Verified distribution</p>
+            <h2>Signed Windows builds and public release checksums.</h2>
+            <p>Download the Windows installer, portable binary, Studio plugin, or Blender add-on directly from <code>farhajmaaz-eng/VanDev-Releases</code>.</p>
+          </div>
+
+          <div class="release-layout">
+            <div class="panel-card hover-glow">
+              <div class="pane-head">
+                <h3 id="release-card-title">Latest release: VanDev v0.9.9</h3>
+                <span class="pane-sub" id="release-card-date">Dec 4, 2026</span>
+              </div>
+
+              <ul class="artifact-list" id="artifact-list">
+                <li class="artifact-row">
+                  <div>
+                    <span class="artifact-name">Vanadium-Setup.exe</span>
+                    <span class="artifact-desc">Signed Windows 10/11 installer</span>
+                  </div>
+                  <div class="artifact-actions">
+                    <span class="artifact-size">5.0 MB</span>
+                    <a class="text-link" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe" data-download>Download</a>
+                  </div>
+                </li>
+                <li class="artifact-row">
+                  <div>
+                    <span class="artifact-name">Vanadium.exe</span>
+                    <span class="artifact-desc">Portable desktop executable</span>
+                  </div>
+                  <div class="artifact-actions">
+                    <span class="artifact-size">19.6 MB</span>
+                    <a class="text-link" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium.exe" data-download>Download</a>
+                  </div>
+                </li>
+                <li class="artifact-row">
+                  <div>
+                    <span class="artifact-name">Vanadium.rbxmx</span>
+                    <span class="artifact-desc">Roblox Studio Bridge plugin (v0.4.8)</span>
+                  </div>
+                  <div class="artifact-actions">
+                    <span class="artifact-size">79.4 KB</span>
+                    <a class="text-link" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium.rbxmx" data-download>Download</a>
+                  </div>
+                </li>
+                <li class="artifact-row">
+                  <div>
+                    <span class="artifact-name">VanDev-Blender-Addon.zip</span>
+                    <span class="artifact-desc">Main-thread Blender bridge add-on</span>
+                  </div>
+                  <div class="artifact-actions">
+                    <span class="artifact-size">35.8 KB</span>
+                    <a class="text-link" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/VanDev-Blender-Addon.zip" data-download>Download</a>
+                  </div>
+                </li>
+                <li class="artifact-row">
+                  <div>
+                    <span class="artifact-name">SHA256SUMS</span>
+                    <span class="artifact-desc">Verified release manifest hashes</span>
+                  </div>
+                  <div class="artifact-actions">
+                    <span class="artifact-size">336 B</span>
+                    <a class="text-link" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/SHA256SUMS" target="_blank" rel="noreferrer">Inspect</a>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="hash-box">
+                <div class="hash-head">
+                  <span>Verify Vanadium-Setup.exe in PowerShell</span>
+                  <button class="copy-btn" type="button" id="copy-hash-btn">Copy command</button>
+                </div>
+                <code id="hash-command">Get-FileHash .\Vanadium-Setup.exe -Algorithm SHA256 # expected: e21a1296bd3b2291c400937364dd6b40ef0b64fd8d7d8bde0a52deea086499d3</code>
+              </div>
             </div>
 
-            <ul class="guarantees">
+            <div class="panel-card hover-glow">
+              <div class="pane-head">
+                <h3>Recent changelog</h3>
+                <a class="text-link" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases" target="_blank" rel="noreferrer">All releases</a>
+              </div>
+
+              <ul class="changelog-list" id="changelog-list">
+                <li class="changelog-item">
+                  <div class="changelog-meta">
+                    <span class="changelog-tag">v0.9.9</span>
+                    <span>Dec 4, 2026</span>
+                    <span>·</span>
+                    <span>28c1fe5</span>
+                  </div>
+                  <p>Force a fresh Blender viewport redraw before native screenshots so captures are not blank.</p>
+                </li>
+                <li class="changelog-item">
+                  <div class="changelog-meta">
+                    <span class="changelog-tag">v0.9.8</span>
+                    <span>Dec 2, 2026</span>
+                    <span>·</span>
+                    <span>6376dcc</span>
+                  </div>
+                  <p>Harden MCP HTTP/SSE, OAuth issuer handling, and image payload limits; add guided Figma, Penpot, ElevenLabs, Obsidian, and custom setup flows.</p>
+                </li>
+                <li class="changelog-item">
+                  <div class="changelog-meta">
+                    <span class="changelog-tag">v0.9.7</span>
+                    <span>Dec 2, 2026</span>
+                    <span>·</span>
+                    <span>e505317</span>
+                  </div>
+                  <p>Allow asset uploads from unpublished places under the Studio user and add configurable FBX/OBJ export with modifier, triangulation, material, axis, scale, and target-size options.</p>
+                </li>
+                <li class="changelog-item">
+                  <div class="changelog-meta">
+                    <span class="changelog-tag">v0.9.5</span>
+                    <span>Dec 2, 2026</span>
+                    <span>·</span>
+                    <span>eaf5d7e</span>
+                  </div>
+                  <p>Add full Blender Python control, one-step Blender-to-Studio transfer, Figma/Penpot MCP image capture, and searchable OpenRouter model catalog.</p>
+                </li>
+                <li class="changelog-item">
+                  <div class="changelog-meta">
+                    <span class="changelog-tag">v0.9.2</span>
+                    <span>Dec 1, 2026</span>
+                    <span>·</span>
+                    <span>db2e087</span>
+                  </div>
+                  <p>Add duplicate/path-based instance operations, array/enum property coercion, and uninterrupted Automatic/Smart playtest and script execution.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal-section" id="download">
+        <div class="wrap bottom-grid">
+          <div>
+            <p class="section-kicker">Get started</p>
+            <h2>Try for free now, no card required.</h2>
+            <p class="lead">One signed Windows installer. All testing and actions are 100% off ($20, $50, and $100 plans are $0) with automatic Claude Code &amp; Codex detection, Gemini/OpenRouter keys, and 5,000 free testing actions.</p>
+            <a class="button large" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe" data-download>
+              Try for free now
+              <span class="button-meta">No card required</span>
+            </a>
+
+            <ol class="install-steps">
               <li>
-                <strong>Reversible undo trail</strong>
-                Every Studio edit runs inside a named undo recording so you can revert from Studio or Vanadium Activity.
+                <span>01</span>
+                <div>
+                  <strong>Run the signed installer</strong>
+                  <p>Install Vanadium on Windows 10 or 11. Releases are built and signed via CI.</p>
+                </div>
               </li>
               <li>
-                <strong>Unpublished place uploads</strong>
-                Roblox Open Cloud asset uploads (<code>asset:read</code> / <code>asset:write</code>) work under your Studio user account without requiring a published place.
+                <span>02</span>
+                <div>
+                  <strong>Go to Settings → Subscriptions (100% off)</strong>
+                  <p>Click any plan ($20, $50, or $100—all free) to unlock 5,000 testing actions, or let Vanadium auto-detect Claude Code / Codex and add Gemini or OpenRouter API keys.</p>
+                </div>
               </li>
               <li>
-                <strong>Local project footprint</strong>
-                Your place files, drafts, and screenshots stay on disk in your app data folder.
+                <span>03</span>
+                <div>
+                  <strong>Install the Studio &amp; Blender bridges</strong>
+                  <p>Enable the Studio plugin (<code>Vanadium.rbxmx</code>) and Blender add-on from Settings → Connections.</p>
+                </div>
               </li>
-            </ul>
+              <li>
+                <span>04</span>
+                <div>
+                  <strong>Build and verify</strong>
+                  <p>Describe a gameplay system or asset, review diffs, and let Studio MCP playtests prove it works.</p>
+                </div>
+              </li>
+            </ol>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="releases">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-kicker">Verified distribution</p>
-          <h2>Signed Windows builds and public release checksums.</h2>
-          <p>Download the Windows installer, portable binary, Studio plugin, or Blender add-on directly from <code>farhajmaaz-eng/VanDev-Releases</code>.</p>
-        </div>
-
-        <div class="release-layout">
-          <div class="panel-card">
-            <div class="pane-head">
-              <h3 id="release-card-title">Latest release: VanDev v0.9.9</h3>
-              <span class="pane-sub" id="release-card-date">Dec 4, 2026</span>
-            </div>
-
-            <ul class="artifact-list" id="artifact-list">
-              <li class="artifact-row">
-                <div>
-                  <span class="artifact-name">Vanadium-Setup.exe</span>
-                  <span class="artifact-desc">Signed Windows 10/11 installer</span>
-                </div>
-                <div class="artifact-actions">
-                  <span class="artifact-size">5.0 MB</span>
-                  <a class="text-link" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe" data-download>Download</a>
-                </div>
-              </li>
-              <li class="artifact-row">
-                <div>
-                  <span class="artifact-name">Vanadium.exe</span>
-                  <span class="artifact-desc">Portable desktop executable</span>
-                </div>
-                <div class="artifact-actions">
-                  <span class="artifact-size">19.6 MB</span>
-                  <a class="text-link" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium.exe" data-download>Download</a>
-                </div>
-              </li>
-              <li class="artifact-row">
-                <div>
-                  <span class="artifact-name">Vanadium.rbxmx</span>
-                  <span class="artifact-desc">Roblox Studio Bridge plugin (v0.4.8)</span>
-                </div>
-                <div class="artifact-actions">
-                  <span class="artifact-size">79.4 KB</span>
-                  <a class="text-link" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium.rbxmx" data-download>Download</a>
-                </div>
-              </li>
-              <li class="artifact-row">
-                <div>
-                  <span class="artifact-name">VanDev-Blender-Addon.zip</span>
-                  <span class="artifact-desc">Main-thread Blender bridge add-on</span>
-                </div>
-                <div class="artifact-actions">
-                  <span class="artifact-size">35.8 KB</span>
-                  <a class="text-link" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/VanDev-Blender-Addon.zip" data-download>Download</a>
-                </div>
-              </li>
-              <li class="artifact-row">
-                <div>
-                  <span class="artifact-name">SHA256SUMS</span>
-                  <span class="artifact-desc">Verified release manifest hashes</span>
-                </div>
-                <div class="artifact-actions">
-                  <span class="artifact-size">336 B</span>
-                  <a class="text-link" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/SHA256SUMS" target="_blank" rel="noreferrer">Inspect</a>
-                </div>
-              </li>
-            </ul>
-
-            <div class="hash-box">
-              <div class="hash-head">
-                <span>Verify Vanadium-Setup.exe in PowerShell</span>
-                <button class="copy-btn" type="button" id="copy-hash-btn">Copy command</button>
-              </div>
-              <code id="hash-command">Get-FileHash .\Vanadium-Setup.exe -Algorithm SHA256 # expected: e21a1296bd3b2291c400937364dd6b40ef0b64fd8d7d8bde0a52deea086499d3</code>
+          <div id="faq">
+            <p class="section-kicker">FAQ</p>
+            <h2>Straight answers.</h2>
+            <div class="faq-list">
+              <details>
+                <summary>How do I get the 5,000 free testing actions?</summary>
+                <p>Open Vanadium, go to <strong>Settings</strong>, open <strong>Subscriptions</strong>, and click any plan ($20, $50, or $100 — all marked 100% off at $0). No card is required, and you immediately get 5,000 actions free for testing.</p>
+              </details>
+              <details>
+                <summary>Does Vanadium automatically detect my Claude Code or Codex subscription?</summary>
+                <p>Yes. If you have Claude Code or Codex installed and signed in on your machine, Vanadium automatically detects and uses those subscriptions—and you can also add your own Gemini API keys and OpenRouter API keys in Settings.</p>
+              </details>
+              <details>
+                <summary>How is Vanadium different from Ropilot?</summary>
+                <p>Ropilot meters usage with paid credit packs and monthly subscriptions. Right now all testing and actions in Vanadium are 100% free with BYOK (auto-detected Claude Code &amp; Codex subscriptions, plus Gemini &amp; OpenRouter API keys), and clicking any plan in Settings → Subscriptions gives you 5,000 free testing actions with no card required.</p>
+              </details>
+              <details>
+                <summary>Does it work with my existing Roblox place?</summary>
+                <p>Yes. The Studio Bridge reads your open DataModel tree, inspects existing Luau modules, and applies hash-verified patches wrapped in ChangeHistoryService undo recordings rather than overwriting your game with a template.</p>
+              </details>
+              <details>
+                <summary>Can it upload Blender models to unpublished places?</summary>
+                <p>Yes. With Studio MCP Open Cloud <code>asset:read</code> and <code>asset:write</code> permissions configured, Vanadium exports FBX/OBJ from Blender, uploads under your Roblox user account, waits for processing, and inserts the asset straight into the open place.</p>
+              </details>
+              <details>
+                <summary>Where are my API keys and game files stored?</summary>
+                <p>Project files, chat history, and captured viewport screenshots remain on your machine. API keys are stored in Windows Credential Manager and never written into your Roblox project files.</p>
+              </details>
+              <details>
+                <summary>Why is the desktop source repository private?</summary>
+                <p>Application sources remain private while signed installers, portable binaries, the Studio plugin (<code>Vanadium.rbxmx</code>), the Blender add-on, and <code>SHA256SUMS</code> are published publicly on GitHub Releases.</p>
+              </details>
             </div>
           </div>
-
-          <div class="panel-card">
-            <div class="pane-head">
-              <h3>Recent changelog</h3>
-              <a class="text-link" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases" target="_blank" rel="noreferrer">All releases</a>
-            </div>
-
-            <ul class="changelog-list" id="changelog-list">
-              <li class="changelog-item">
-                <div class="changelog-meta">
-                  <span class="changelog-tag">v0.9.9</span>
-                  <span>Dec 4, 2026</span>
-                  <span>·</span>
-                  <span>28c1fe5</span>
-                </div>
-                <p>Force a fresh Blender viewport redraw before native screenshots so captures are not blank.</p>
-              </li>
-              <li class="changelog-item">
-                <div class="changelog-meta">
-                  <span class="changelog-tag">v0.9.8</span>
-                  <span>Dec 2, 2026</span>
-                  <span>·</span>
-                  <span>6376dcc</span>
-                </div>
-                <p>Harden MCP HTTP/SSE, OAuth issuer handling, and image payload limits; add guided Figma, Penpot, ElevenLabs, Obsidian, and custom setup flows.</p>
-              </li>
-              <li class="changelog-item">
-                <div class="changelog-meta">
-                  <span class="changelog-tag">v0.9.7</span>
-                  <span>Dec 2, 2026</span>
-                  <span>·</span>
-                  <span>e505317</span>
-                </div>
-                <p>Allow asset uploads from unpublished places under the Studio user and add configurable FBX/OBJ export with modifier, triangulation, material, axis, scale, and target-size options.</p>
-              </li>
-              <li class="changelog-item">
-                <div class="changelog-meta">
-                  <span class="changelog-tag">v0.9.5</span>
-                  <span>Dec 2, 2026</span>
-                  <span>·</span>
-                  <span>eaf5d7e</span>
-                </div>
-                <p>Add full Blender Python control, one-step Blender-to-Studio transfer, Figma/Penpot MCP image capture, and searchable OpenRouter model catalog.</p>
-              </li>
-              <li class="changelog-item">
-                <div class="changelog-meta">
-                  <span class="changelog-tag">v0.9.2</span>
-                  <span>Dec 1, 2026</span>
-                  <span>·</span>
-                  <span>db2e087</span>
-                </div>
-                <p>Add duplicate/path-based instance operations, array/enum property coercion, and uninterrupted Automatic/Smart playtest and script execution.</p>
-              </li>
-            </ul>
-          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <section class="section" id="download">
-      <div class="wrap bottom-grid">
-        <div>
-          <p class="section-kicker">Get started</p>
-          <h2>Pair Studio and Blender in four steps.</h2>
-          <p class="lead">One signed Windows installer. Both the Studio plugin and Blender add-on can be installed directly from Connections inside Vanadium.</p>
-          <a class="button large" href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe" data-download>
-            Download Vanadium-Setup.exe
-            <span class="button-meta">Windows 10/11</span>
-          </a>
-
-          <ol class="install-steps">
-            <li>
-              <span>01</span>
-              <div>
-                <strong>Run the signed installer</strong>
-                <p>Install Vanadium on Windows 10 or 11. Releases are built and signed via CI.</p>
-              </div>
-            </li>
-            <li>
-              <span>02</span>
-              <div>
-                <strong>Connect a model provider or CLI</strong>
-                <p>Add an API key for OpenRouter, OpenAI, Anthropic, or Gemini, or authenticate your Codex / Claude Code CLI.</p>
-              </div>
-            </li>
-            <li>
-              <span>03</span>
-              <div>
-                <strong>Install the Studio &amp; Blender bridges</strong>
-                <p>Enable the Studio plugin (<code>Vanadium.rbxmx</code>) and Blender add-on from Settings → Connections.</p>
-              </div>
-            </li>
-            <li>
-              <span>04</span>
-              <div>
-                <strong>Ship and verify</strong>
-                <p>Describe a gameplay system or asset, review diffs, and let Studio MCP playtests prove it works.</p>
-              </div>
-            </li>
-          </ol>
+    <footer class="site-footer">
+      <div class="wrap footer-layout">
+        <div class="footer-brand">
+          <a class="wordmark" href="#top"><img src="assets/brand.png" alt="Vanadium" width="24" height="24" /><span>Vanadium</span></a>
+          <p>Desktop AI workspace for Roblox Studio and Blender.</p>
         </div>
-
-        <div id="faq">
-          <p class="section-kicker">FAQ</p>
-          <h2>Straight answers.</h2>
-          <div class="faq-list">
-            <details>
-              <summary>How is Vanadium different from Ropilot?</summary>
-              <p>Ropilot meters usage with credit packs and monthly subscription tiers. Vanadium is a local Windows desktop app that connects directly to your own OpenAI, Anthropic, Gemini, or OpenRouter API keys—or your existing Codex and Claude Code CLI subscriptions—with zero platform credit markup, plus built-in outbound MCP presets for Figma, Penpot, ElevenLabs, and Obsidian.</p>
-            </details>
-            <details>
-              <summary>Does it work with my existing Roblox place?</summary>
-              <p>Yes. The Studio Bridge reads your open DataModel tree, inspects existing Luau modules, and applies hash-verified patches wrapped in ChangeHistoryService undo recordings rather than overwriting your game with a template.</p>
-            </details>
-            <details>
-              <summary>Can it upload Blender models to unpublished places?</summary>
-              <p>Yes. With Studio MCP Open Cloud <code>asset:read</code> and <code>asset:write</code> permissions configured, Vanadium exports FBX/OBJ from Blender, uploads under your Roblox user account, waits for processing, and inserts the asset straight into the open place.</p>
-            </details>
-            <details>
-              <summary>Do I need a separate AI subscription?</summary>
-              <p>No. You can pay-as-you-go with an API key from OpenRouter, OpenAI, Anthropic, or Gemini, or reuse an active Codex or Claude Code CLI login you already pay for.</p>
-            </details>
-            <details>
-              <summary>Where are my API keys and game files stored?</summary>
-              <p>Project files, chat history, and captured viewport screenshots remain on your machine. API keys are stored in Windows Credential Manager and never written into your Roblox project files.</p>
-            </details>
-            <details>
-              <summary>Why is the desktop source repository private?</summary>
-              <p>Application sources remain private while signed installers, portable binaries, the Studio plugin (<code>Vanadium.rbxmx</code>), the Blender add-on, and <code>SHA256SUMS</code> are published publicly on GitHub Releases.</p>
-            </details>
-          </div>
+        <div class="footer-links">
+          <a href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases" target="_blank" rel="noreferrer">Releases</a>
+          <a href="https://github.com/farhajmaaz-eng/VanDev-Releases/issues" target="_blank" rel="noreferrer">Issues</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
         </div>
+        <p class="footer-note">Not affiliated with Roblox Corporation, Blender Foundation, Figma, Penpot, or ElevenLabs. Their names and marks belong to their respective owners.</p>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-layout">
-      <div class="footer-brand">
-        <a class="wordmark" href="#top"><img src="assets/brand.png" alt="Vanadium" width="24" height="24" /><span>Vanadium</span></a>
-        <p>Desktop AI workspace for Roblox Studio and Blender.</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/farhajmaaz-eng/VanDev-Releases/releases" target="_blank" rel="noreferrer">Releases</a>
-        <a href="https://github.com/farhajmaaz-eng/VanDev-Releases/issues" target="_blank" rel="noreferrer">Issues</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </div>
-      <p class="footer-note">Not affiliated with Roblox Corporation, Blender Foundation, Figma, Penpot, or ElevenLabs. Their names and marks belong to their respective owners.</p>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <script src="main.js" defer></script>
 </body>
