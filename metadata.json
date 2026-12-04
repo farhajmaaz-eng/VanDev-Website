@@ -1,0 +1,5 @@
+{
+  "name": "Vanadium — the Roblox Studio + Blender agent",
+  "description": "Vanadium is a desktop AI workspace for Roblox Studio and Blender. Edit scripts and instances, run playtests, capture screenshots, build Blender assets, and connect Figma, Penpot, and ElevenLabs through MCP.",
+  "requestFramePermissions": []
+}
