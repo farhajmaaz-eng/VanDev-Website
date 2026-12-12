@@ -1,33 +1,17 @@
-# Vanadium website
+# Vanadium Dev
 
-Marketing site for Vanadium, the AI workspace for Roblox Studio and Blender.
+The marketing site for the Vanadium Dev Windows app, published at https://vanadiumdev.pages.dev/.
 
-## Stack
+## Develop and test
 
-Static HTML, CSS, and JavaScript. No build step and no framework. Deploy from the repository root with GitHub Pages.
+Use Node 22 or newer. Run `npm ci` if a lockfile is present, otherwise `npm install`, then `npm run dev`. Alternatively, serve the repository root with any static server. Run `node test.mjs` to check the production bundle, content, links, metadata, and HTTP behavior. Packaging and tests need no external dependencies.
 
-## Local preview
+## Publish
 
-```powershell
-python -m http.server 8080
-```
+Run `node pack.mjs /tmp/_worker.js`. Upload that file as the Pages advanced-mode worker on the Cloudflare Pages project `vanadiumdev` using Direct Upload, with an empty asset manifest and production branch `main`. All public routes and their assets are packaged in the worker. Source files, tests and the development server are excluded. Deploy a preview with a different branch name to test changes first. Set PREVIEW=1 when packaging only to include the /layout responsive preview. GitHub source changes need a new deployment.
 
-Open `http://127.0.0.1:8080`.
+Downloads resolve through https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe. The latest public release should always include that exact asset name. No website deployment is needed when an installer ships. The Blender download follows the same convention. When beta terms or performance claims change, update the visible text, JSON-LD and llms.txt together.
 
-## Downloads
+## Media
 
-The primary download buttons point at the latest signed Windows installer:
-
-```text
-https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe
-```
-
-Change `data-download` links if the release repository moves.
-
-## Images
-
-The screenshots in `assets/` are captured from the real Vanadium desktop UI. `neon-house.png` is a Blender render produced through Vanadium's Blender bridge.
-
-## Deploy
-
-GitHub Pages serves the `main` branch from the repository root. The `.nojekyll` file keeps the static asset paths untouched.
+The dashboard, appearance and two Insights screens are supplied Vanadium UI captures. The dashboard folder and chat history are removed in the asset itself. The neon house is the original Blender bridge render from the site's history. The valley is promotional artwork. The product logo matches the supplied brand mark. The bundled Geist typeface is distributed with its OFL license in assets/.

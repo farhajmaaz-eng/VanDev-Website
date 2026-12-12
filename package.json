@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js",
-    "lint": "node --check server.js && node --check main.js"
+    "build": "node --check main.js && node test.mjs",
+    "lint": "node --check server.js && node --check main.js",
+    "test": "node test.mjs"
   },
   "dependencies": {
     "express": "^4.21.2"

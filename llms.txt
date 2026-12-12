@@ -1,0 +1,20 @@
+# Vanadium Dev
+
+> Vanadium Dev is an AI assistant for Roblox Studio on Windows. Write Luau, build 3D models in Blender and run playtests. Claim 5,000 free actions in the beta.
+
+Vanadium, also called VanDev, connects a developer’s AI provider to Studio Bridge and optionally Blender. It supports script review, scene edits, screenshots, playtests and 3D asset creation. Model usage is subject to the provider’s own pricing and limits.
+
+## Product
+
+- [Desktop workspace and product screenshots](https://vanadiumdev.pages.dev/#product)
+- [VSL](https://vanadiumdev.pages.dev/#vsl) is Vanadium Studio Language. It groups supported Studio operations. Vanadium reports up to 13× faster model generation and up to 3× faster task completion versus standard Roblox MCP during beta. Results depend on the model and task.
+- [Beta offer](https://vanadiumdev.pages.dev/#beta) is a one-time grant per account and device. Sign up, open Settings → VanDev Plus, choose any paid plan in preview and click Claim 5,000 free actions. No payment details required.
+- [Setup and FAQ](https://vanadiumdev.pages.dev/#faq)
+
+## Download and support
+
+- [Latest Windows x64 installer](https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/Vanadium-Setup.exe)
+- [Latest release notes and assets](https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest)
+- [Discord community and beta bug reports](https://discord.gg/gA8YNVHfz)
+- [Privacy](https://vanadiumdev.pages.dev/privacy.html)
+- [Terms](https://vanadiumdev.pages.dev/terms.html)
