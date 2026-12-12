@@ -14,4 +14,4 @@ Downloads resolve through https://github.com/farhajmaaz-eng/VanDev-Releases/rele
 
 ## Media
 
-The dashboard, appearance and two Insights screens are supplied Vanadium UI captures. The dashboard folder and chat history are removed in the asset itself. The neon house is the original Blender bridge render from the site's history. The valley is promotional artwork. The product logo matches the supplied brand mark. The bundled Geist typeface is distributed with its OFL license in assets/.
+The dashboard, appearance and two Insights screens are supplied Vanadium UI captures. The dashboard folder and chat history are removed in the asset itself. The hero uses custom 3D geometry rendered offline. The interactive VSL preview uses the same part list for geometry, code and batch counts. It runs in the browser and does not time or connect to Studio. The product logo matches the supplied brand mark. The bundled Geist typeface is distributed with its OFL license in assets/.

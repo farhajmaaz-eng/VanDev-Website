@@ -63,20 +63,4 @@ if (tour) {
   modal.querySelector('button').onclick = () => modal.close();
   modal.onclick = event => { if (event.target === modal) modal.close(); };
   modal.onclose = () => expand.focus({preventScroll:true});
-
-  const demo = document.querySelector('.demo');
-  demo.querySelectorAll('i').forEach((stud, index) => stud.style.setProperty('--order', index));
-  function replay() {
-    demo.classList.remove('play');
-    void demo.offsetWidth;
-    demo.classList.add('play');
-  }
-  document.querySelector('#replay').onclick = replay;
-  const observer = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) {
-      replay();
-      observer.disconnect();
-    }
-  }, {threshold:0.65});
-  observer.observe(demo);
 }

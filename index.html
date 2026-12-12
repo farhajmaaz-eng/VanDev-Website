@@ -13,14 +13,14 @@
 <meta property="og:title" content="Vanadium Dev — AI for Roblox Studio and Blender">
 <meta property="og:description" content="Vanadium Dev is an AI assistant for Roblox Studio on Windows. Write Luau, build 3D models in Blender and run playtests. Claim 5,000 free actions in the beta.">
 <meta property="og:url" content="https://vanadiumdev.pages.dev/">
-<meta property="og:image" content="https://vanadiumdev.pages.dev/assets/share.jpg">
+<meta property="og:image" content="https://vanadiumdev.pages.dev/assets/social.jpg">
 <meta property="og:image:alt" content="Vanadium Dev for Roblox Studio">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/brand.png">
 <link rel="preload" href="assets/Geist-Latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script defer src="main.js"></script>
-<link rel="preload" as="image" href="assets/valley.webp">
+<link rel="preload" as="image" href="assets/studs.webp">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -131,6 +131,8 @@
     }
   ]
 }</script>
+<script defer src="scenes.js"></script>
+<script defer src="viewer.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -143,7 +145,7 @@
 </div></header>
 <main id="main">
 <section class="intro">
-<div class="valley" aria-hidden="true"></div>
+<div class="blocks" aria-hidden="true"></div>
 <div class="hero wrap">
 <a class="offer" href="#beta"><span></span>Open beta <i></i> 5,000 free actions <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
 <h1>Your AI teammate for<br><em>Roblox Studio.</em></h1>
@@ -159,7 +161,6 @@
 <button data-view="1" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c4 0-2-6 3-6h2c6 0 4-12-5-12Z"/><path stroke-width="3" d="M7 12h.1M10 8h.1m4 0h.1"/></svg><span class="long">Appearance</span><span class="short">Themes</span></button>
 <button data-view="2" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Insights</button>
 <button data-view="3" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg><span class="long">Game stats</span><span class="short">Stats</span></button>
-<button data-view="4" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5zm0 10 9-5m-9 5L3 7m9 5v10"/></svg>Blender</button>
 </div>
 <button class="expand" aria-label="Expand image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h5v5M9 4H4v5m0 6v5h5m6 0h5v-5"/></svg></button>
 </div>
@@ -168,35 +169,53 @@
 <img hidden src="assets/appearance.webp" width="1536" height="822" alt="Appearance settings showing theme previews and chat controls" loading="lazy">
 <img hidden src="assets/insights.webp" width="1536" height="819" alt="Vanadium Insights showing Roblox charts and audience by genre" loading="lazy">
 <img hidden src="assets/game.webp" width="1536" height="820" alt="Vanadium Insights showing a game’s player history, keywords and chart positions" loading="lazy">
-<img hidden src="assets/neon-house.webp" width="1200" height="800" alt="Neon house rendered in Blender using the Vanadium bridge" loading="lazy">
 </div></div>
 <div class="caption" aria-live="polite">
 <p><strong>Dashboard</strong> Start a map, design a menu or debug a script in your open Roblox project.</p>
 <p hidden><strong>Appearance</strong> Pick a theme, adjust the chat width and preview changes before you return to work.</p>
 <p hidden><strong>Vanadium Insights</strong> Compare Roblox charts by genre, player count and approval, then bring the results into chat.</p>
 <p hidden><strong>Game stats</strong> Open an experience in Insights to explore player history, keywords and chart positions.</p>
-<p hidden><strong>Blender</strong> This neon house was rendered through Vanadium’s Blender bridge. Send the finished model to Studio.</p>
 </div>
 <dialog aria-label="Expanded product image"><button aria-label="Close image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button><div></div></dialog>
 </section>
-<section id="vsl" class="wrap block two">
-<div><div class="label">VSL · Vanadium Studio Language</div>
-<h2>Less waiting <br>between edits.</h2>
-<p>Ask for a platform in plain English. With VSL, your AI can specify its size, material, color and position in one short program, then send it to Studio in a single call.</p>
-<div class="stats"><div><small>Up to</small><b>13×</b>faster model generation</div><div><small>Up to</small><b>3×</b>faster task completion</div></div>
-<p class="fine">Vanadium’s reported beta results compared with standard Roblox MCP. Speed varies by model and task.</p>
+<section id="vsl" class="wrap block">
+<div class="vsl-header">
+<div>
+<div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></svg>VSL · Vanadium Studio Language</div>
+<h2>Build at <em>full speed.</em></h2>
+<p>Describe a scene in plain English. Your AI turns it into VSL, grouping up to 25 operations in one program so it can build more of your world with fewer trips to Studio.</p>
 </div>
-<div class="example">
-<div class="prompt">“Build a blue studded platform 10 studs up.”</div>
-<div class="demo" aria-hidden="true"><div class="platform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="codehead"><span>platform.vsl</span><button id="replay"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>Replay build</button></div>
-<pre><code><b>mk.prt()</b>: platform
-    clr: <span>62B6FF</span>
-    mat: <span>stud</span>
-    cords: <span>0, 10, 0</span>
-    size: <span>16, 1, 8</span>
-    anchored: <span>true</span></code></pre>
-</div></section>
+<div class="records">
+<div><span>Up to</span><b>13×</b>faster model generation</div>
+<div><span>Up to</span><b>3×</b>faster task completion</div>
+<p class="fine">Vanadium’s reported beta results versus standard Roblox MCP. Actual speed depends on the model and task.</p>
+</div>
+</div>
+<div class="lab">
+<div class="pick" role="group" aria-label="Choose a VSL build">
+<button data-scene="citadel" aria-pressed="true" data-prompt="Build a castle with blue spires, glowing windows and a lantern-lined entrance.">Sky castle</button>
+<button data-scene="city" aria-pressed="false" data-prompt="Build a neon city with 16 towers, rooftop beacons and intersecting streets.">Neon city</button>
+<button data-scene="obby" aria-pressed="false" data-prompt="Make a spiraling obby with floating platforms, collectible tokens and checkpoint gates.">Spiral obby</button>
+</div>
+<div class="workbench">
+<div class="viewport">
+<canvas tabindex="0" aria-label="Interactive 3D preview of a castle">Preview a Roblox castle assembled from 158 parts.</canvas>
+<span class="orbit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18c-4-.6-7-2.8-7-5.5C2 9 6 7 12 7s10 2 10 5.5-4 5.5-9 5.5m3-3-3 3 3 3"/></svg> Drag to rotate</span>
+</div>
+<aside class="source">
+<div class="label">Prompt</div><p id="brief">Build a castle with blue spires, glowing windows and a lantern-lined entrance.</p>
+<div class="code-title"><span>build.vsl</span><span id="batch"></span></div>
+<pre><code></code></pre>
+</aside>
+</div>
+<div class="transport">
+<button id="play">Replay build</button>
+<input type="range" aria-label="Build progress" min="1" max="158" value="158">
+<output id="count">158 / 158 parts</output>
+</div>
+</div>
+<p class="fine preview-note">Interactive browser preview using sample VSL commands. Playback illustrates the build sequence at a fixed speed.</p>
+</section>
 <section id="beta"><div class="wrap block two">
 <div><div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C2 9 4 1 8 3c2 1 3 3 4 5Zm0 0c10 1 8-7 4-5-2 1-3 3-4 5Z"/></svg> Open beta</div>
 <h2>Get <em>5,000 free</em> <br class="wide-break">actions.</h2>
