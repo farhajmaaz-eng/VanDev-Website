@@ -27,7 +27,7 @@ try{
      if(href.includes('#'))assert.ok((await dest.text()).includes('id="'+href.split('#')[1]+'"'),href);
    }
  }
- assert.equal(request('/unknown').status,404);
+ for(const path of ['/unknown','/assets/neon-house.webp','/assets/valley.webp']) assert.equal(request(path).status,404);
  assert.equal(request('/layout').status,404);
  assert.equal(request('/index.html').status,301);
  assert.equal(request('/',{method:'HEAD'}).body,null);
@@ -52,4 +52,7 @@ const html=readFileSync('index.html','utf8');
 assert.equal(html.match(/data-view=/g).length,4);
 assert(html.includes('assets/studs.webp') && html.includes('viewer.js'));
 assert(!/neon-house|valley\.webp|platform\.vsl/.test(html));
+assert.equal((html.split('<main')[1].split('</main>')[0].match(/Blender/g)||[]).length,1);
+assert(html.includes('automatically uses Blender for 3D models.'));
+assert(!html.includes('VanDev-Blender-Addon'));
 console.log('New geometry, screenshots and VSL examples OK.');

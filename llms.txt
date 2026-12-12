@@ -1,8 +1,8 @@
 # Vanadium Dev
 
-> Vanadium Dev is an AI assistant for Roblox Studio on Windows. Write Luau, build 3D models in Blender and run playtests. Claim 5,000 free actions in the beta.
+> Vanadium Dev is an AI assistant for Roblox Studio on Windows. Write Luau, build 3D models and run playtests. Claim 5,000 free actions in the beta.
 
-Vanadium, also called VanDev, connects a developer’s AI provider to Studio Bridge and optionally Blender. It supports script review, scene edits, screenshots, playtests and 3D asset creation. Model usage is subject to the provider’s own pricing and limits.
+Vanadium, also called VanDev, connects a developer’s AI provider to Studio Bridge. Once connected, Vanadium automatically uses Blender for 3D models. It supports script review, scene edits, screenshots, playtests and 3D asset creation. Model usage is subject to the provider’s own pricing and limits.
 
 ## Product
 
